@@ -25,51 +25,46 @@ export default function App() {
   const [objectifVisible, setObjectifVisible] = useState(false);
   const [message, setMessage] = useState("");
 
+  const API_URL =
+    "https://fr.openfoodfacts.org/cgi/search.pl?json=1&page_size=20&fields=code,product_name,brands,image_front_small_url,nutriments&search_terms=";
+
   const chercherProduits = async () => {
     setChargement(true);
     setErreur("");
     try {
-      const reponse = await fetch(
-        "https://fr.openfoodfacts.org/cgi/search.pl?search_simple=1&json=1&page_size=30" +
-          "&fields=code,product_name,brands,image_front_small_url,nutriments" +
-          "&search_terms=" +
-          encodeURIComponent(recherche),
-        { headers: { "User-Agent": "BonneProteine/1.0 (projet etudiant)" } }
-      );
-      if (!reponse.ok) {
-        throw new Error("Réponse invalide");
-      }
-      const donnees = await reponse.json();
+      const response = await fetch(API_URL + recherche);
 
-      // on garde seulement les produits qui ont un nom, des protéines et des calories
-      const liste = donnees.products
-        .filter(
-          (p) =>
-            p.product_name &&
-            p.nutriments &&
-            p.nutriments.proteins_100g > 0 &&
-            p.nutriments["energy-kcal_100g"] > 0
-        )
-        .map((p) => ({
-          id: p.code,
-          nom: p.product_name,
-          marque: p.brands || "",
-          image: p.image_front_small_url || "",
-          proteines: Math.round(p.nutriments.proteins_100g * 10) / 10,
-          kcal: Math.round(p.nutriments["energy-kcal_100g"]),
-        }));
+      if (!response.ok) {
+        throw new Error("Erreur API : " + response.status);
+      }
+
+      const data = await response.json();
+
+      const produitsComplets = data.products.filter(
+        (p) => p.product_name && p.nutriments && p.nutriments.proteins_100g >= 1 && p.nutriments["energy-kcal_100g"] >= 1
+      );
+
+      const liste = produitsComplets.map((p) => ({
+        id: p.code,
+        nom: p.product_name,
+        marque: p.brands,
+        image: p.image_front_small_url,
+        proteines: Math.round(p.nutriments.proteins_100g),
+        kcal: Math.round(p.nutriments["energy-kcal_100g"]),
+      }));
+
       setProduits(liste);
-    } catch (e) {
+    } catch (err) {
       setErreur("Impossible de récupérer les produits. Vérifie ta connexion internet.");
+    } finally {
+      setChargement(false);
     }
-    setChargement(false);
   };
 
-  // on attend que l'utilisateur arrête de taper avant d'appeler l'API,
-  // sinon on ferait une requête à chaque lettre
   useEffect(() => {
     if (recherche.trim().length < 3) {
       setProduits([]);
+      setChargement(false);
       return;
     }
     setChargement(true);
@@ -77,7 +72,6 @@ export default function App() {
     return () => clearTimeout(minuteur);
   }, [recherche]);
 
-  // le petit message en bas disparaît tout seul après 2 secondes
   useEffect(() => {
     if (message === "") {
       return;
@@ -119,9 +113,8 @@ export default function App() {
     if (recherche.trim().length < 3) {
       return (
         <View style={styles.centre}>
-          <Text style={styles.texteCentre}>
-            Tape au moins 3 lettres.{"\n"}Exemples : skyr, whey, blanc de poulet
-          </Text>
+          <Text style={styles.texteCentre}>Tape au moins 3 lettres.</Text>
+          <Text style={styles.texteCentre}>Exemples : skyr, whey, blanc de poulet</Text>
         </View>
       );
     }
@@ -132,8 +125,7 @@ export default function App() {
         renderItem={({ item }) => (
           <CarteProduit produit={item} onPress={() => setProduitChoisi(item)} />
         )}
-        keyExtractor={(item, index) => item.id + "-" + index}
-        keyboardDismissMode="on-drag"
+        keyExtractor={(item) => item.id}
         ListEmptyComponent={<Text style={styles.texteCentre}>Aucun produit trouvé.</Text>}
       />
     );
@@ -158,7 +150,6 @@ export default function App() {
           placeholder="Rechercher un produit"
           value={recherche}
           onChangeText={(valeur) => setRecherche(valeur)}
-          autoCorrect={false}
         />
 
         {afficherContenu()}

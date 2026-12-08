@@ -9,8 +9,8 @@ const CarteProduit = ({ produit, onPress }) => {
       onPress={onPress}
       style={({ pressed }) => [styles.carte, pressed && styles.appuye]}
     >
-      {produit.image !== "" ? (
-        <Image source={{ uri: produit.image }} style={styles.image} resizeMode="contain" />
+      {produit.image !== undefined ? (
+        <Image source={{ uri: produit.image }} style={styles.image} />
       ) : (
         <View style={styles.image} />
       )}

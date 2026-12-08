@@ -17,11 +17,9 @@ const ModalProduit = ({ produit, objectif, onFermer }) => {
           <Text>Calories : {produit.kcal} kcal pour 100 g</Text>
 
           <View style={styles.cadre}>
-            <Text>
-              Pour {objectif} g de protéines, il faut manger{" "}
-              {calculerQuantite(produit, objectif).grammes} g de ce produit, soit{" "}
-              {calculerQuantite(produit, objectif).kcal} kcal.
-            </Text>
+            <Text>Pour {objectif} g de protéines, il faut manger :</Text>
+            <Text>{calculerQuantite(produit, objectif).grammes} g de ce produit</Text>
+            <Text>soit {calculerQuantite(produit, objectif).kcal} kcal</Text>
           </View>
 
           <Pressable
