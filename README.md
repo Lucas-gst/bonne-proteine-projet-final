@@ -1,54 +1,38 @@
 # Bonne Protéine
 
-Une application pour savoir si un produit est vraiment une bonne source de protéines, ou juste un dessert déguisé qui se fait passer pour un produit protéiné.
-Tu cherches un produit (skyr, barre protéinée, biscuit...), l'application compare ses protéines à ses calories et te donne un verdict.
-Elle te dit aussi combien il faut en manger pour atteindre ton objectif de protéines par repas, et combien de calories ça représente.
+Je fais de la muscu et je me suis rendu compte que plein de produits marqués "protéiné" ont en fait peu de protéines et beaucoup de calories.
+Avec cette appli on cherche un produit et elle dit si c'est une bonne source de protéines ou pas.
+Elle dit aussi combien il faut en manger pour avoir 30 g de protéines (on peut changer l'objectif).
 
-## L'API utilisée
+## API
 
-[Open Food Facts](https://world.openfoodfacts.org/), une base de données collaborative de produits alimentaires (gratuite, sans clé).
+J'utilise l'API d'Open Food Facts : https://world.openfoodfacts.org
+Elle est gratuite et il n'y a pas besoin de clé.
 
-## Installer et lancer le projet
+## Lancer le projet
 
-```bash
+```
 git clone https://github.com/Lucas-gst/bonne-proteine-projet-final.git
 cd bonne-proteine-projet-final
 npm install
 npx expo start
 ```
 
-Puis scanner le QR code avec l'application **Expo Go** (le téléphone et l'ordinateur doivent être sur le même Wi-Fi).
+Ensuite il faut scanner le QR code avec Expo Go (même wifi sur le téléphone et le PC).
 
-## Captures d'écran
+## Captures
 
-| Recherche | Fiche produit | Mon objectif |
-| --- | --- | --- |
-| ![Recherche](screenshots/recherche.png) | ![Fiche](screenshots/fiche.png) | ![Objectif](screenshots/objectif.png) |
+![recherche](screenshots/recherche.png)
+![fiche](screenshots/fiche.png)
+![objectif](screenshots/objectif.png)
 
-## Le calcul
+## Comment je calcule
 
-On regarde combien de grammes de protéines le produit apporte pour 100 kcal :
+Je regarde combien il y a de grammes de protéines pour 100 kcal.
+Si c'est 8 ou plus c'est "Validé", entre 4 et 8 c'est "Ça passe".
+En dessous de 4, si le nom du produit contient "prot" c'est un "Dessert déguisé", sinon "Pas une source de prot".
 
-- 8 g ou plus : « Validé »
-- entre 4 et 8 g : « Ça passe »
-- moins de 4 g : « Dessert déguisé » si le produit se dit protéiné, sinon « Pas une source de prot »
+## IA
 
-## Organisation du code
-
-- `App.js` : l'écran principal, la recherche et l'appel à l'API
-- `components/CarteProduit.js` : un produit dans la liste
-- `components/ModalProduit.js` : la fiche d'un produit
-- `components/ModalObjectif.js` : le choix de l'objectif de protéines
-- `utils/proteines.js` : le calcul du verdict et des quantités
-
-## Utilisation de l'IA
-
-J'ai utilisé Claude (IA d'Anthropic) pendant tout le projet :
-
-- pour relire le sujet et repérer les exigences à ne pas oublier ;
-- pour mettre en place le projet Expo ;
-- pour trouver une idée à partir de ma passion (la muscu) et une API gratuite sans clé ;
-- pour générer la base du code des composants, dans le style du cours ;
-- pour m'expliquer chaque fichier pas à pas.
-
-J'ai testé l'application sur mon téléphone, demandé des modifications (sujet, nom, design plus sobre) et relu le code pour être capable d'expliquer chaque ligne.
+J'ai utilisé Claude pour m'aider sur ce projet. Il m'a aidé à trouver l'idée et l'API, à créer le projet, et il a écrit la base du code des composants.
+Ensuite il m'a expliqué chaque fichier pour que je comprenne. Moi j'ai testé sur mon téléphone, j'ai demandé des changements (le sujet, le nom, le style plus simple) et j'ai relu le code.
