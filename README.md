@@ -11,8 +11,8 @@ Elle te dit aussi combien il faut en manger pour atteindre ton objectif de prot√
 ## Installer et lancer le projet
 
 ```bash
-git clone <lien-du-depot>
-cd projet-final
+git clone https://github.com/Lucas-gst/bonne-proteine-projet-final.git
+cd bonne-proteine-projet-final
 npm install
 npx expo start
 ```
